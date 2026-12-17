@@ -14,10 +14,15 @@ const generateMarkupRemote = function (node) {
 };
 
 // When data is fetched from local file system
+const escapeHtml = (text) =>
+  text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
 const generateMarkupLocal = function (msg) {
   return msg.split("\n").reduce((string, para) => {
-    para = para.replace("\r", "");
-    if (!para.length) return string;
+    para = para.replace("\r", "").trim();
+    // Skip empty lines and instruction lines starting with "#"
+    if (!para.length || para.startsWith("#")) return string;
+    para = escapeHtml(para);
     return string + `<p>${para}</p> `;
   }, "");
 };

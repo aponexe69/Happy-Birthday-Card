@@ -3,6 +3,11 @@
   publish = "./dist/"
   command = "npm run build"
 
+[build.environment]
+  NAME = "Jannatul Ferdoush Jerin"
+  NICKNAME = "Jerin"
+  HBD_MSG = "সারা জীবন আমার সাথে থেকো"
+
 [template.environment]
   NAME = "enter Name of the receiver"
   PIC = "enter web url of the receiver's image"

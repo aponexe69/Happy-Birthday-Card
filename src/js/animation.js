@@ -63,7 +63,7 @@ const transition = (currentScene) => {
 */
 
 export const animate = function () {
-  CTAtext.innerHTML = "Click the Light Bulb.";
+  CTAtext.innerHTML = "লাইটের বাল্বে ক্লিক করো।";
 
   readMsg(blackText);
 
@@ -78,7 +78,7 @@ export const animate = function () {
 
       light.play();
       transition(darkroom);
-      CTAtext.innerHTML = "Click the Door";
+      CTAtext.innerHTML = "দরজায় ক্লিক করো";
       setTimeout(function () {
         button.classList.add("door-out");
         button.classList.remove("switch");
@@ -109,7 +109,7 @@ export const animate = function () {
 
       door.play();
       transition(hallway);
-      CTAtext.innerHTML = "Click the Gift";
+      CTAtext.innerHTML = "উপহারে ক্লিক করো";
       setTimeout(function () {
         button.classList.add("gift");
         button.classList.remove("door-in");
@@ -131,7 +131,8 @@ export const animate = function () {
       music.loop = true;
       music.play();
 
-      if (!process.env.SCROLL_MSG) {
+      // Skip the scrolling letter when it has no text
+      if (!msg.textContent.trim()) {
         frames[0].style.display = "flex";
         setTimeout(() => {
           frames[0].classList.add("appear");

@@ -10,16 +10,29 @@ const {
 
 require("dotenv").config();
 
-if (!process.env.NAME) throw new Error("Please specify NAME in environment.");
-if (!process.env.PIC) throw new Error("Please specify PIC in environment.");
+// Placeholder fallback: when NAME or PIC is not configured, build with the
+// bundled sample data instead of failing. Set NAME and PIC in the environment
+// to replace these placeholders with the real recipient.
+let useSamplePic = false;
+if (!process.env.NAME) {
+  console.warn('WARNING: NAME is not set. Using placeholder name "Friend".');
+  process.env.NAME = "Friend";
+}
+if (!process.env.PIC) {
+  console.warn("WARNING: PIC is not set. Using the bundled sample picture.");
+  useSamplePic = true;
+}
 
 const picPath = process.env.PIC;
 const msgPath = process.env.SCROLL_MSG;
+const samplePicPath = path.join(__dirname, "../local/sample-pic.jpeg");
 
 //Local initialization
 const setLocalData = async () => {
   try {
-    const pic = path.join(__dirname, "../local/", picPath);
+    const pic = useSamplePic
+      ? samplePicPath
+      : path.join(__dirname, "../local/", picPath);
     let markup = "";
     if (msgPath) {
       const text = fs.readFileSync(path.join(__dirname, "../local/", msgPath), {
@@ -37,10 +50,14 @@ const setLocalData = async () => {
 //Remote initialization
 const setRemoteData = async () => {
   try {
-    let res = await axios.get(picPath, {
-      responseType: "arraybuffer",
-    });
-    const pic = res.data;
+    let res;
+    let pic = samplePicPath;
+    if (!useSamplePic) {
+      res = await axios.get(picPath, {
+        responseType: "arraybuffer",
+      });
+      pic = res.data;
+    }
     let markup = "";
     if (msgPath) {
       const article = msgPath.split("/").pop();

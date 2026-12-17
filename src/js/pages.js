@@ -1,22 +1,22 @@
 export const soon = {
-  title: "Come Back Later...",
+  title: "পরে আবার এসো...",
   body: `<br />
-    <h1>Hi, you come to early</h1>
+    <h1>হাই, তুমি একটু আগেই চলে এসেছ</h1>
     <br /><br /><br />
     <p>
-        I know this page is very interesting for you, especially for your special day but.<br />
-        You need to be patience until the time has come, right ?
+        জানি, এই পেজটা তোমার কাছে খুবই আকর্ষণীয়, বিশেষ করে তোমার বিশেষ দিনটার জন্য। কিন্তু<br />
+        সময় না আসা পর্যন্ত তোমাকে একটু ধৈর্য ধরতে হবে, ঠিক আছে?
     </p>`,
 };
 
 export const late = {
-  title: "See you next time...",
+  title: "আবার দেখা হবে...",
   body: `<br />
-    <h1>The party was over</h1>
+    <h1>পার্টি তো শেষ হয়ে গেছে</h1>
     <br /><br /><br />
     <p>
-        Yes, my gift for you is kinda simple, cheap, and weird ? &#128534<br>
-        B-but. It's only for you. &#128150
+        হ্যাঁ, তোমার জন্য আমার উপহারটা হয়তো একটু সাধারণ, সস্তা আর অদ্ভুত? &#128534<br>
+        ক-কিন্তু, এটা শুধুই তোমার জন্য। &#128150
     </p>
 `,
 };

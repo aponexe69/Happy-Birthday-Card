@@ -10,14 +10,14 @@ const {
 
 require("dotenv").config();
 
-// Placeholder fallback: when NAME or PIC is not configured, build with the
-// bundled sample data instead of failing. Set NAME and PIC in the environment
-// to replace these placeholders with the real recipient.
+// Default card values (also set in netlify.toml). When PIC is not configured,
+// the bundled sample picture is used instead of failing.
 let useSamplePic = false;
 if (!process.env.NAME) {
-  console.warn('WARNING: NAME is not set. Using placeholder name "Friend".');
-  process.env.NAME = "Friend";
+  process.env.NAME = "Jannatul Ferdoush Jerin";
 }
+if (!process.env.NICKNAME) process.env.NICKNAME = "Jerin";
+if (!process.env.HBD_MSG) process.env.HBD_MSG = "সারা জীবন আমার সাথে থেকো";
 if (!process.env.PIC) {
   console.warn("WARNING: PIC is not set. Using the bundled sample picture.");
   useSamplePic = true;
@@ -25,6 +25,7 @@ if (!process.env.PIC) {
 
 const picPath = process.env.PIC;
 const msgPath = process.env.SCROLL_MSG;
+const letterPath = path.join(__dirname, "../SCROLL_MSG.txt");
 const samplePicPath = path.join(__dirname, "../local/sample-pic.jpeg");
 
 //Local initialization
@@ -59,7 +60,10 @@ const setRemoteData = async () => {
       pic = res.data;
     }
     let markup = "";
-    if (msgPath) {
+    if (msgPath && !/^https?:\/\//.test(msgPath)) {
+      // SCROLL_MSG set to the letter text itself ("\n" starts a new paragraph)
+      markup = generateMarkupLocal(msgPath.replace(/\\n/g, "\n"));
+    } else if (msgPath) {
       const article = msgPath.split("/").pop();
       res = await axios.get(
         `https://api.telegra.ph/getPage/${article}?return_content=true`
@@ -68,6 +72,11 @@ const setRemoteData = async () => {
       markup = content.reduce(
         (string, node) => string + generateMarkupRemote(node),
         ""
+      );
+    } else if (fs.existsSync(letterPath)) {
+      // Default: the letter written in SCROLL_MSG.txt at the project root
+      markup = generateMarkupLocal(
+        fs.readFileSync(letterPath, { encoding: "utf-8" })
       );
     }
     await setPic(pic);
